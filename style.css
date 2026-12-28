@@ -60,8 +60,8 @@ section { max-width: 1200px; margin: auto; padding: clamp(56px, 9vw, 112px) var(
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
 .download { padding: 13px 26px; border-radius: 26px; background: var(--leaf); color: #151a10; font-weight: 600; text-decoration: none; transition: background .2s; }
 .download:hover { background: #b4cc99; color: #151a10; }
-.get-info, .new-look { color: var(--quiet); font-size: .95rem; }
-.new-look { margin-top: 14px; }
+.get-info, .about { color: var(--quiet); font-size: .95rem; }
+.about { margin-top: 14px; }
 
 .lead { margin-top: 10px; max-width: 60ch; text-wrap: pretty; color: var(--quiet); }
 .shot { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 14px; }

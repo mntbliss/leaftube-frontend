@@ -101,8 +101,6 @@ function showDownload(release) {
   const file = files.find(asset => /setup.*\.(exe|msi)$/i.test(asset.name)) ?? files.find(asset => /\.(exe|msi|zip)$/i.test(asset.name));
   if (file) $("[data-download]").href = file.browser_download_url;
   $("[data-version]").textContent = release.tag_name + (file ? `, ${Math.round(file.size / 1e6)} MB` : "") + ", windows 10 and 11";
-  // The page shows version 2. This goes away by itself once that is the newest release.
-  $("[data-new-look]").hidden = parseInt(release.tag_name.replace(/^\D+/, "")) >= 2;
 }
 
 askGitHub("").then(({ stargazers_count: count }) => {
