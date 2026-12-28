@@ -1,0 +1,116 @@
+@font-face { font-family: "Outfit"; src: url(fonts/Outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Darumadrop One"; src: url(fonts/DarumadropOne.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --page: #121411;
+  --raised: #1b1e19;
+  --line: #2b3028;
+  --text: #e4e8d8;
+  --quiet: #a0a797;
+  --leaf: #9bb57e;
+  --sakura: #e59ab5;
+  --edge: clamp(18px, 4vw, 48px);
+  /* what the waves use, the demo has its own */
+  --wave-on: var(--leaf);
+  --wave-off: var(--line);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1.0625rem/1.6 "Outfit", system-ui, sans-serif; }
+p, h1, h2 { margin: 0; }
+a { color: var(--leaf); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+svg { fill: currentColor; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; border-radius: 6px; }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; z-index: 20; left: 12px; top: 12px; padding: 8px 14px; background: var(--raised); }
+.quiet { color: var(--quiet); }
+/* These faces need letters the page fonts do not have. */
+.kao { font-family: system-ui, sans-serif; font-weight: 400; color: var(--quiet); white-space: nowrap; }
+
+h1, h2 { font-family: "Darumadrop One", "Outfit", sans-serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1.04; word-spacing: -.08em; }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.15; }
+
+.top { position: sticky; top: 0; z-index: 10; background: var(--page); }
+.top-row { max-width: 1200px; margin: auto; padding: 12px var(--edge); display: flex; align-items: center; gap: 28px; }
+.top a { text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 1.2rem; font-weight: 600; }
+.logo svg { width: 24px; height: 24px; color: var(--leaf); }
+.top nav { display: flex; gap: 24px; margin-left: auto; }
+.top nav a { color: var(--quiet); }
+.top nav a:hover { color: var(--text); }
+.github { display: flex; align-items: center; gap: 10px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 18px; color: var(--text); }
+.github:hover { border-color: var(--leaf); }
+.github svg { width: 20px; height: 20px; color: var(--leaf); }
+.stars { display: flex; align-items: center; gap: 6px; }
+.stars b { font-weight: 500; }
+/* From top to bottom on the left. It is a normal wave that is turned, only its handle stays upright. */
+.wave.page-wave { position: fixed; z-index: 5; left: clamp(22px, 2.6vw, 36px); top: 88px; width: calc(100dvh - 88px - 24px); transform: rotate(90deg); transform-origin: 0 0; pointer-events: none; }
+.page-wave .wave-handle use { transform: rotate(-90deg); transform-origin: center; transform-box: view-box; }
+
+section { max-width: 1200px; margin: auto; padding: clamp(56px, 9vw, 112px) var(--edge) 0; }
+.hero { padding-top: clamp(28px, 4.5vw, 60px); }
+.hero-text { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px clamp(32px, 6vw, 88px); align-items: end; margin-bottom: clamp(32px, 4.5vw, 56px); }
+.hero-side > p { max-width: 42ch; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
+.download { padding: 13px 26px; border-radius: 26px; background: var(--leaf); color: #151a10; font-weight: 600; text-decoration: none; transition: background .2s; }
+.download:hover { background: #b4cc99; color: #151a10; }
+.get-info, .new-look { color: var(--quiet); font-size: .95rem; }
+.new-look { margin-top: 14px; }
+
+.lead { margin-top: 10px; max-width: 60ch; text-wrap: pretty; color: var(--quiet); }
+.shot { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 14px; }
+.shot-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 14px; }
+.shot-picker button { color: var(--quiet); font-size: .95rem; }
+.shot-picker img { display: block; width: 100%; height: auto; margin-bottom: 6px; border-radius: 8px; opacity: .55; transition: opacity .2s; }
+.shot-picker button:hover img, .shot-picker [aria-pressed="true"] img { opacity: 1; }
+.shot-picker button:hover, .shot-picker [aria-pressed="true"] { color: var(--text); }
+
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 24px clamp(32px, 6vw, 88px); align-items: start; }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; padding: 15px 4px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: 9px; height: 9px; margin: 0 5px; border: 2px solid var(--leaf); transform: rotate(45deg); transition: background .2s; }
+[open] > summary::before { background: var(--leaf); }
+summary:hover { background: var(--raised); }
+details > :not(summary) { margin: 0 4px 20px 35px; max-width: 62ch; color: var(--quiet); }
+details ul { margin: 0; padding-left: 18px; }
+details li::marker { color: var(--leaf); }
+details code { font: inherit; color: var(--text); }
+.version { font-size: 1.15rem; font-weight: 600; min-width: 4em; }
+.release-first { flex: 1 1 200px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--quiet); }
+[open] .release-first { visibility: hidden; }
+.release-date { color: var(--quiet); font-size: .95rem; }
+
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
+footer { padding: clamp(64px, 10vw, 128px) var(--edge) 48px; text-align: center; }
+footer svg { width: 34px; height: 34px; color: var(--sakura); }
+footer .quiet { margin-top: 4px; font-size: .9rem; }
+
+@media (max-width: 820px) {
+  .hero-text, .split { grid-template-columns: 1fr; }
+  .shot-picker { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .top nav { display: none; }
+  .wave.page-wave { left: 22px; }
+  section { padding-left: 30px; }
+  .github { margin-left: auto; }
+  .release-first { display: none; }
+  .release-date { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after, ::details-content { transition: none !important; animation: none !important; }
+}
