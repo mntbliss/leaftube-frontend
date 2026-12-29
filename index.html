@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>leaftube, a cozy youtube music player for windows</title>
+  <title>leaftube, music player for productivity</title>
   <meta name="description" content="A native C# Windows player for YouTube Music (supports videos too!). No ads, no trackers, cute taskbar, easy to customize and friends can join your song from Discord.">
   <meta name="theme-color" content="#121411">
-  <!-- The card that Twitter, Discord and others show for a link -->
+  <!-- card for twitter/disc (idk telegram doesnt want that for some reason) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leaftube.bliss.moe/">
   <meta property="og:site_name" content="leaftube">
@@ -26,9 +26,10 @@
   <link rel="stylesheet" href="demo.css">
   <script src="wave.js" defer></script>
   <script src="page.js" defer></script>
+  <script src="board.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
-<body>
+<body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
   <symbol id="i-home" viewBox="0 0 512 512" fill-rule="evenodd"><path d="M 212.00 53.00 L 194.00 64.00 L 73.00 164.00 L 51.00 194.00 L 43.00 226.00 L 43.00 386.00 L 47.00 408.00 L 56.00 428.00 L 78.00 453.00 L 106.00 467.00 L 123.00 470.00 L 175.00 470.00 L 195.00 463.00 L 207.00 451.00 L 213.00 437.00 L 214.00 350.00 L 217.00 339.00 L 224.00 327.00 L 237.00 316.00 L 251.00 311.00 L 262.00 311.00 L 282.00 320.00 L 296.00 339.00 L 299.00 350.00 L 299.00 431.00 L 302.00 443.00 L 313.00 459.00 L 326.00 467.00 L 338.00 470.00 L 390.00 470.00 L 407.00 467.00 L 426.00 459.00 L 451.00 437.00 L 463.00 416.00 L 469.00 395.00 L 470.00 227.00 L 467.00 208.00 L 459.00 188.00 L 440.00 164.00 L 305.00 55.00 L 282.00 46.00 L 263.00 43.00 L 241.00 44.00 Z"/></symbol>
@@ -56,39 +57,36 @@
   <symbol id="i-theme-dark" viewBox="144 144 512 512" fill-rule="evenodd"><path d="m370.16 201c2.1172-5.4727 1.0156-11.668-2.8555-16.074-3.875-4.4062-9.875-6.293-15.574-4.8945-98.699 24.188-172.15 111.94-172.15 216.88 0 123.7 102.02 223.5 227.27 223.5 96.969 0 179.9-59.75 212.5-144.09 2.1172-5.4727 1.0156-11.668-2.8594-16.074-3.8711-4.4062-9.875-6.293-15.57-4.8945-15.23 3.7305-31.184 5.7148-47.629 5.7148-108.4 0-195.79-86.23-195.79-192.01 0-23.992 4.4805-46.922 12.648-68.059z"/></symbol>
   <symbol id="i-unmute" viewBox="0 0 512 512" fill-rule="evenodd"><path d="M 46.00 154.00 L 33.00 169.00 L 27.00 188.00 L 27.00 325.00 L 29.00 335.00 L 37.00 350.00 L 49.00 361.00 L 66.00 368.00 L 126.00 368.00 L 136.00 370.00 L 235.00 432.00 L 252.00 441.00 L 260.00 443.00 L 274.00 443.00 L 285.00 440.00 L 297.00 433.00 L 308.00 421.00 L 314.00 407.00 L 314.00 363.00 L 94.00 145.00 L 66.00 145.00 L 52.00 150.00 Z M 252.00 72.00 L 243.00 76.00 L 219.00 92.00 L 216.00 93.00 L 211.00 97.00 L 208.00 98.00 L 203.00 102.00 L 184.00 113.00 L 173.00 121.00 L 315.00 262.00 L 315.00 111.00 L 314.00 110.00 L 314.00 106.00 L 312.00 100.00 L 306.00 89.00 L 293.00 77.00 L 285.00 73.00 L 279.00 71.00 L 275.00 71.00 L 274.00 70.00 L 260.00 70.00 L 259.00 71.00 Z M 43.00 39.00 L 36.00 49.00 L 36.00 65.00 L 43.00 76.00 L 62.00 97.00 L 396.00 429.00 L 407.00 436.00 L 416.00 438.00 L 427.00 438.00 L 433.00 435.00 L 442.00 423.00 L 443.00 410.00 L 437.00 398.00 L 86.00 50.00 L 72.00 38.00 L 63.00 34.00 L 53.00 34.00 Z"/></symbol>
 </svg>
+<canvas class="board" id="board" aria-hidden="true"></canvas>
 <a class="skip" href="#main">skip to content</a>
 
-<header class="top">
-  <div class="top-row">
-    <a class="logo" href="#main"><svg aria-hidden="true"><use href="#i-leaves"/></svg>leaftube</a>
-    <nav aria-label="page">
-      <a href="#themes">themes</a>
-      <a href="#changelog">changelog</a>
-      <a href="#faq">faq</a>
-    </nav>
-    <a class="github" href="https://github.com/mntbliss/leaftube-">
+<header class="window bar">
+  <a class="logo" href="#top" aria-label="leaftube"><svg aria-hidden="true"><use href="#i-leaves"/></svg><span>leaftube</span></a>
+  <nav aria-label="page">
+    <a href="#top" aria-current="true">player</a>
+    <a href="#themes">themes</a>
+    <a href="#changelog">changelog</a>
+    <a href="#faq">faq</a>
+  </nav>
+  <div class="bar-end">
+    <a class="github" href="https://github.com/mntbliss/leaftube-" aria-label="github" title="github">
       <svg aria-hidden="true"><use href="#i-github"/></svg>
-      github
-      <span class="stars" data-stars hidden><svg aria-hidden="true"><use href="#i-like"/></svg><b></b><span class="sr"> stars</span></span>
+      <span class="stars" data-stars hidden><svg aria-hidden="true"><use href="#i-like"/></svg><b></b></span>
     </a>
+    <time id="clock"></time>
   </div>
 </header>
-<div class="page-wave" id="page-wave" aria-hidden="true"></div>
 
 <main id="main">
-  <section class="hero">
-    <div class="hero-text">
-      <h1>your music, in&nbsp;a&nbsp;cozy window</h1>
-      <div class="hero-side">
-        <p>A native C# player for YouTube Music (videos too!)</p>
-        <div class="get">
-          <a class="download" data-download href="https://github.com/mntbliss/leaftube-/releases/latest">download for windows</a>
-          <p class="get-info" data-version>windows</p>
-        </div>
-        <p class="about">No ads, no trackers, cute taskbar, easy to customize and friends can join your song from Discord.</p>
-      </div>
-    </div>
+  <div class="first" data-spot="#top">
+    <section class="window hello">
+      <h1>your playlists, in&nbsp;a&nbsp;relaxed way</h1>
+      <p>A native C# player for YouTube Music (videos too!)</p>
+      <a class="download" data-download href="https://github.com/mntbliss/leaftube-/releases/latest">download for windows</a>
+      <p class="get-info" data-version>windows 10 and 11</p>
+    </section>
 
+    <section class="window player active">
     <div class="demo" id="demo" data-theme="dark" role="region" aria-label="a small leaftube you can try">
       <div class="d-title">
         <svg aria-hidden="true"><use href="#i-leaves"/></svg>
@@ -177,64 +175,83 @@
         <div class="d-volume"><svg aria-hidden="true"><use href="#i-mute"/></svg><div id="d-volume"></div></div>
       </div>
     </div>
-  </section>
+    </section>
 
-  <section id="themes">
+    <section class="window facts" aria-label="what it has">
+      <svg aria-hidden="true"><use href="#i-leaves"/></svg>
+      <dl>
+        <dt>ads</dt><dd>none</dd>
+        <dt>trackers</dt><dd>none</dd>
+        <dt>videos</dt><dd>supported with preffered quality</dd>
+        <dt>taskbar</dt><dd>mini-player supported</dd>
+        <dt>friends</dt><dd>listen and watch from discord</dd>
+        <dt>themes</dt><dd>6 by default, and your own</dd>
+        <dt>plugins</dt><dd>2 by default, and your own</dd>
+      </dl>
+      <div class="dots" role="group" aria-label="themes">
+        <button data-pick="light" data-theme="light" aria-pressed="false" aria-label="light" title="light"></button>
+        <button data-pick="coffee" data-theme="coffee" aria-pressed="false" aria-label="coffee" title="coffee"></button>
+        <button data-pick="strawberry" data-theme="strawberry" aria-pressed="false" aria-label="strawberry" title="strawberry"></button>
+        <button data-pick="dark" data-theme="dark" aria-pressed="true" aria-label="dark" title="dark"></button>
+        <button data-pick="black-shores" data-theme="black-shores" aria-pressed="false" aria-label="black shores" title="black shores"></button>
+        <button data-pick="ocean" data-theme="ocean" aria-pressed="false" aria-label="ocean" title="ocean"></button>
+      </div>
+    </section>
+  </div>
+
+  <section class="window themes" id="themes" data-spot="#themes">
     <h2>six themes, or your own</h2>
-    <p class="lead">Every color comes from one small file. <a href="https://github.com/mntbliss/leaftube-/blob/main/docs/plugins.md">Make your own theme</a> if none of these feels like you.</p>
-    <img class="shot" id="shot" src="screenshots/light.webp" width="1266" height="793" alt="leaftube home in the light theme">
-    <div class="shot-picker" id="shot-picker" role="group" aria-label="screenshots">
-      <button data-shot="light" aria-pressed="true"><img src="screenshots/light.webp" width="1266" height="793" alt="" loading="lazy">light</button>
-      <button data-shot="coffee" aria-pressed="false"><img src="screenshots/coffee.webp" width="1266" height="793" alt="" loading="lazy">coffee</button>
-      <button data-shot="strawberry" aria-pressed="false"><img src="screenshots/strawberry.webp" width="1266" height="793" alt="" loading="lazy">strawberry</button>
-      <button data-shot="dark" aria-pressed="false"><img src="screenshots/dark.webp" width="1266" height="793" alt="" loading="lazy">dark</button>
-      <button data-shot="black-shores" aria-pressed="false"><img src="screenshots/black-shores.webp" width="1266" height="793" alt="" loading="lazy">black shores</button>
-      <button data-shot="ocean" aria-pressed="false"><img src="screenshots/ocean.webp" width="1266" height="793" alt="" loading="lazy">ocean</button>
+    <p>Every color comes from one small file. <a href="https://github.com/mntbliss/leaftube-/blob/main/docs/plugins.md">Make your own theme</a> if none of these feels like you.</p>
+    <div class="names" role="group" aria-label="themes">
+      <button data-pick="light" aria-pressed="false"><i data-theme="light"></i>light</button>
+      <button data-pick="coffee" aria-pressed="false"><i data-theme="coffee"></i>coffee</button>
+      <button data-pick="strawberry" aria-pressed="false"><i data-theme="strawberry"></i>strawberry</button>
+      <button data-pick="dark" aria-pressed="true"><i data-theme="dark"></i>dark</button>
+      <button data-pick="black-shores" aria-pressed="false"><i data-theme="black-shores"></i>black shores</button>
+      <button data-pick="ocean" aria-pressed="false"><i data-theme="ocean"></i>ocean</button>
     </div>
   </section>
-
-  <section id="changelog" class="split">
-    <div>
-      <h2>changelog</h2>
-      <p class="lead"><a href="https://github.com/mntbliss/leaftube-/releases">All releases on github</a>, with pictures.</p>
-    </div>
-    <div id="releases"><p class="quiet">Every version and what changed in it is on <a href="https://github.com/mntbliss/leaftube-/releases">the releases page</a>.</p></div>
+  <section class="window screenshot" aria-label="screenshot">
+    <img id="shot" src="screenshots/dark.webp" width="1266" height="793" alt="leaftube home in the dark theme">
   </section>
 
-  <section id="faq" class="split">
-    <h2>frequently asked questions</h2>
-    <div class="folds">
-      <details>
-        <summary>is it spammy? <span class="kao">(・_・;)</span></summary>
-        <p>Nope! Pages are remembered, and your playlists load at most <b>once per start</b> <span class="kao">(￣▽￣)ノ</span></p>
-        <p>We also use underlying webview for utube playback, so no innertube blocking from google.</p>
-      </details>
-      <details>
-        <summary>is it optimised? <span class="kao">ᕙ(•̀ᗜ•́)ᕗ</span></summary>
-        <p>Yesss, 300% less RAM usage than chrome.</p>
-        <p>Native windows app UI.</p>
-      </details>
-      <details>
-        <summary>is it safe to login with my account? <span class="kao">(｡•́︿•̀｡)</span></summary>
-        <p>U login on the google itself (we even added login URL, u can copy it if not sure) and we just use it as a provider, from <b>account</b> button → sign in on google own page.</p>
-        <p>But dont worry, login is optional!</p>
-      </details>
-      <details>
-        <summary>i found a bug/having trouble? <span class="kao">(・・ )?</span></summary>
-        <p><a href="https://github.com/mntbliss/leaftube-/issues">Open github issue</a> with screenshots (optional but will help much more) and steps to reproduce this.</p>
-      </details>
-      <details>
-        <summary>what and can i customize? <span class="kao">⸜(｡˃ ᵕ ˂)⸝✧</span></summary>
-        <p>Yes yes! Press <b>+</b> next to the themes to make your own, or <a href="https://github.com/mntbliss/leaftube-/blob/main/docs/plugins.md">create a plugin</a>.</p>
-        <p>You can modify anything!: themes ✿ fonts ✿ see-through window ✿ hovers ✿ slider handles ✿ home picture ✿ texts ✿ discord buttons ✿ taskbar player</p>
-        <p><b>NOTE: only add plugins you trust since they can try to execute code on your computer.</b></p>
-      </details>
-    </div>
+  <section class="window half" id="changelog" data-spot="#changelog">
+    <h2>changelog</h2>
+    <div id="releases"></div>
+    <p class="more quiet"><a href="https://github.com/mntbliss/leaftube-/releases">All releases on github</a>, with pictures.</p>
+  </section>
+
+  <section class="window half" id="faq" data-spot="#faq">
+    <h2>questions</h2>
+    <details>
+      <summary>is it spammy? <span class="kao">(・_・;)</span></summary>
+      <p>Nope! Pages are remembered, and your playlists load at most <b>once per start</b> <span class="kao">(￣▽￣)ノ</span></p>
+      <p>We also use underlying webview for utube playback, so no innertube blocking from google.</p>
+    </details>
+    <details>
+      <summary>is it optimised? <span class="kao">ᕙ(•̀ᗜ•́)ᕗ</span></summary>
+      <p>Yesss, 300% less RAM usage than chrome.</p>
+      <p>Native windows app UI.</p>
+    </details>
+    <details>
+      <summary>is it safe to login with my account? <span class="kao">(｡•́︿•̀｡)</span></summary>
+      <p>U login on the google itself (we even added login URL, u can copy it if not sure) and we just use it as a provider, from <b>account</b> button → sign in on google own page.</p>
+      <p>But dont worry, login is optional!</p>
+    </details>
+    <details>
+      <summary>i found a bug/having trouble? <span class="kao">(・・ )?</span></summary>
+      <p><a href="https://github.com/mntbliss/leaftube-/issues">Open github issue</a> with screenshots (optional but will help much more) and steps to reproduce this.</p>
+    </details>
+    <details>
+      <summary>what and can i customize? <span class="kao">⸜(｡˃ ᵕ ˂)⸝✧</span></summary>
+      <p>Yes yes! Press <b>+</b> next to the themes to make your own, or <a href="https://github.com/mntbliss/leaftube-/blob/main/docs/plugins.md">create a plugin</a>.</p>
+      <p>You can modify anything!: themes ✿ fonts ✿ see-through window ✿ hovers ✿ slider handles ✿ home picture ✿ texts ✿ discord buttons ✿ taskbar player</p>
+      <p><b>NOTE: only add plugins you trust since they can try to execute code on your computer.</b></p>
+    </details>
   </section>
 </main>
 
-<footer>
-  <svg aria-hidden="true"><use href="#i-petal-4"/></svg>
+<footer class="window">
   <p>made with tea and sugarcubes</p>
   <p class="quiet">leaftube is not made by or connected to YouTube or Google.</p>
 </footer>

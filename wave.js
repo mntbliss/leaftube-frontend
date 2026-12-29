@@ -46,10 +46,13 @@ function createWave(host, { label = "", text = value => Math.round(value * 100) 
   if (label) {
     Object.assign(input, { type: "range", min: 0, max: 1, step: "any" });
     input.setAttribute("aria-label", label);
-    input.addEventListener("input", () => { set(+input.value); onInput(value); });
+    input.addEventListener("input", () => {
+      set(+input.value);
+      onInput(value);
+    });
     // Without steps the arrow keys would do nothing useful.
     input.addEventListener("keydown", event => {
-      const step = { ArrowLeft: -.05, ArrowDown: -.05, ArrowRight: .05, ArrowUp: .05 }[event.key];
+      const step = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05 }[event.key];
       if (!step) return;
       event.preventDefault();
       set(value + step);
@@ -59,10 +62,12 @@ function createWave(host, { label = "", text = value => Math.round(value * 100) 
   }
   host.append(rest, clip, handle);
 
-  let width = 0, value = 0, phase = 0;
+  let width = 0,
+    value = 0,
+    phase = 0;
   const y = x => {
-    const angle = x / 27 * waveLook.count;
-    return height / 2 + (Math.sin(angle + phase) * 3.4 + Math.sin(angle * 2 - phase * .7) * 1.1) * waveLook.height;
+    const angle = (x / 27) * waveLook.count;
+    return height / 2 + (Math.sin(angle + phase) * 3.4 + Math.sin(angle * 2 - phase * 0.7) * 1.1) * waveLook.height;
   };
 
   function place() {
@@ -91,9 +96,19 @@ function createWave(host, { label = "", text = value => Math.round(value * 100) 
     place();
   }
 
-  new ResizeObserver(() => { width = host.clientWidth; draw(); }).observe(host);
+  new ResizeObserver(() => {
+    width = host.clientWidth;
+    draw();
+  }).observe(host);
   set(0);
-  const wave = { set, draw, flow(seconds) { phase -= 1.6 * waveLook.speed * seconds; draw(); } };
+  const wave = {
+    set,
+    draw,
+    flow(seconds) {
+      phase -= 1.6 * waveLook.speed * seconds;
+      draw();
+    },
+  };
   waves.add(wave);
   return wave;
 }
